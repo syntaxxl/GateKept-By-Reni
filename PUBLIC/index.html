@@ -4,6 +4,7 @@
     <meta charset="utf-8"> <!-- lets it show any letters and symbols -->
     <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- fits the phone screen YAY -->
     <title>GateKept - Card Collection</title> <!-- text for the browser tab -->
+    <link rel="icon" type="image/png" href="favicon.png"> <!-- little icon in the browser tab -->
 <!--fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +63,7 @@
         font-weight: 700; font-size: 22px; letter-spacing: .12em;
         color: var(--text); text-decoration: none;
     }
-    .logo svg { width: 30px; height: 30px; }
+    .logo img { height: 44px; width: auto; } /* logo size, width auto keeps its shape */
     .links { display: flex; gap: 22px; margin-left: 12px; }
     .links a {
         color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px;
@@ -91,25 +92,22 @@
   </style>
 </head>
 <body>
-<!-- top bar -->
-<header>
-    <div class="wrap nav">
-        <a class="logo" href="#/">
-            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect x="6" y="3" width="20" height="26" rx="3" stroke="var(--gold)" stroke-width="2"/>
-                <path d="M16 9l5 7-5 7-5-7z" fill="var(--gold2)"/>
-            </svg>
-            <span>GATEKEPT</span>
-        </a>
-        <nav class="links">
-            <a href="#/cards">Cards</a>
-            <a href="#/players">Players</a>
-        </nav>
-        <div class="nav-right">
-            <button class="icon-btn" id="themeBtn" title="Toggle light/dark mode"></button>
-            <button class="btn small" id="loginBtn">Log In</button>        
+    <!-- top bar -->
+    <header>
+        <div class="wrap nav">
+            <a class="logo" href="#/">
+                <img src="logo.png" alt="GateKept logo">
+                <span>GATEKEPT</span>
+            </a>
+            <nav class="links">
+                <a href="#/cards">Cards</a>
+                <a href="#/players">Players</a>
+            </nav>
+            <div class="nav-right">
+                <button class="icon-btn" id="themeBtn" title="Toggle light/dark mode"></button>
+                <button class="btn small" id="loginBtn">Log In</button>
+            </div>
         </div>
-    </div>
     </header>
 
     <!-- main page area -->
