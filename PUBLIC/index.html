@@ -153,6 +153,41 @@
     /* smaller screens */
     @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+        /* text boxes and labels */
+    input {
+        font: inherit; color: var(--text); background: var(--panel2);
+        border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%;
+    }
+    input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    label {
+        display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600;
+        text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+    }
+
+    /* popup window (modal) */
+    .modal-bg {
+        position: fixed; inset: 0; z-index: 50; padding: 20px;
+        background: rgba(0,0,0,.65); display: grid; place-items: center;
+    }
+    .modal {
+        width: 100%; max-width: 440px; background: var(--panel);
+        border: 1px solid var(--line); border-radius: 16px; padding: 26px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+    .modal h2 { font-size: 22px; text-align: center; margin: 0; letter-spacing: .06em; text-transform: uppercase; }
+
+    /* log in / create account tabs */
+    .tabs { display: flex; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .tabs button {
+        flex: 1; padding: 10px; font: inherit; font-weight: 700; font-size: 13px;
+        text-transform: uppercase; letter-spacing: .06em;
+        background: transparent; color: var(--muted); border: none; cursor: pointer;
+    }
+    .tabs button.on { background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--gold2); }
+
+    .field { margin-bottom: 14px; }
+    .err-msg { color: var(--danger); font-size: 14px; min-height: 20px; margin: 4px 0 10px; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
   </style>
 </head>
 <body>
@@ -184,7 +219,7 @@
                     <h1>Track every card <span>you own</span></h1>
                     <p>See the whole card list, mark what you've pulled, and find out who has the cards you're missing. Just a username and password to join. No e-mail.</p>
                     <div class="cta">
-                        <button class="btn">Create account</button>
+                        <button class="btn" id="heroRegister">Create account</button>
                         <a class="btn ghost" href="#/cards">Browse cards</a>
                     </div>
                 </div>
@@ -237,7 +272,34 @@
             <div><a href="#/cards">All cards</a> &nbsp;&middot;&nbsp; <a href="#/players">Players</a></div>
         </div>
     </footer>
-
+    <!-- login / sign up popup (hidden until a button opens it) -->
+    <div class="modal-bg hidden" id="authModal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <h2 id="authTitle">Welcome back</h2>
+            <div class="divider"></div>
+            <div class="tabs">
+                <button type="button" id="tabLogin" class="on">Log in</button>
+                <button type="button" id="tabRegister">Create account</button>
+            </div>
+            <form id="authForm" autocomplete="on">
+                <div class="field">
+                    <label for="aUser">Username</label>
+                    <input id="aUser" name="username" autocomplete="username" required maxlength="24">
+                </div>
+                <div class="field">
+                    <label for="aPass">Password</label>
+                    <input id="aPass" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="field hidden" id="aPass2Wrap">
+                    <label for="aPass2">Confirm password</label>
+                    <input id="aPass2" type="password" autocomplete="new-password">
+                </div>
+                <div class="err-msg" id="authErr"></div>
+                <button class="btn" style="width:100%" id="authSubmit">Log in</button>
+                <p class="hint">There's no password reset without an email, so keep your password somewhere safe.</p>
+            </form>
+        </div>
+    </div>
     <script>
         // sun and moon icons as tiny drawings
         var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -259,6 +321,85 @@
         };
 
         paintTheme();
+                // ---------- login / sign up popup ----------
+        var authMode = "login"; // which tab is showing: "login" or "register"
+
+        // shortcut so we don't type document.getElementById a hundred times
+        function $(id) { return document.getElementById(id); }
+
+        // switch between the Log in and Create account tabs
+        function setAuthMode(mode) {
+            authMode = mode;
+            var reg = mode === "register";
+            $("tabLogin").classList.toggle("on", !reg);
+            $("tabRegister").classList.toggle("on", reg);
+            $("aPass2Wrap").classList.toggle("hidden", !reg);     // confirm box only when signing up
+            $("aPass").setAttribute("autocomplete", reg ? "new-password" : "current-password");
+            $("authSubmit").textContent = reg ? "Create account" : "Log in";
+            $("authTitle").textContent = reg ? "Join GateKept" : "Welcome back";
+            $("authErr").textContent = "";
+        }
+
+        // open and close the popup
+        function openAuth(mode) {
+            setAuthMode(mode);
+            $("authModal").classList.remove("hidden");
+            $("aUser").focus();
+        }
+        function closeAuth() { $("authModal").classList.add("hidden"); }
+
+        // buttons that open it
+        $("loginBtn").onclick = function () { openAuth("login"); };
+        $("heroRegister").onclick = function () { openAuth("register"); };
+        $("tabLogin").onclick = function () { setAuthMode("login"); };
+        $("tabRegister").onclick = function () { setAuthMode("register"); };
+
+        // close by clicking the dark background or pressing Escape
+        $("authModal").addEventListener("mousedown", function (e) {
+            if (e.target === $("authModal")) closeAuth();
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeAuth();
+        });
+
+        // what happens when you press the big button
+        $("authForm").onsubmit = function (e) {
+            e.preventDefault(); // stop the browser from reloading the page
+            var u = $("aUser").value.trim();
+            var p = $("aPass").value;
+
+            // check sign-up rules before bothering the server
+            if (authMode === "register") {
+                if (!/^[a-zA-Z0-9_.-]{3,24}$/.test(u)) { $("authErr").textContent = "Username must be 3-24 characters: letters, numbers, _ . -"; return; }
+                if (p.length < 8) { $("authErr").textContent = "Password must be at least 8 characters."; return; }
+                if (p !== $("aPass2").value) { $("authErr").textContent = "Passwords don't match."; return; }
+            }
+
+            // send it to the server
+            $("authSubmit").disabled = true;
+            fetch("/api/" + (authMode === "register" ? "register" : "login"), {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ username: u, password: p })
+            })
+            .then(function (r) {
+                return r.json().then(function (data) {
+                    if (!r.ok) throw new Error(data.error || "Something went wrong.");
+                    return data;
+                });
+            })
+            .then(function (data) {
+                closeAuth();
+                $("authForm").reset();
+                $("loginBtn").textContent = data.username; // temporary: show who's logged in
+            })
+            .catch(function (err) {
+                $("authErr").textContent = err.message.indexOf("JSON") >= 0 || err.message.indexOf("fetch") >= 0
+                    ? "Server not connected yet. That's the next big part!"
+                    : err.message;
+            })
+            .then(function () { $("authSubmit").disabled = false; });
+        };
     </script>
 </body>
 </html>
