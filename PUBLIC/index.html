@@ -111,24 +111,48 @@
         position: absolute; left: 50%; top: 50%; width: 210px; height: 294px;
         border-radius: 14px; border: 2px solid var(--gold);
         box-shadow: 0 10px 30px rgba(0,0,0,.45); overflow: hidden;
+        background: var(--panel2);
     }
-    .tcg:nth-child(1) { transform: translate(-115%,-48%) rotate(-14deg); background: linear-gradient(160deg,#3b1d5e,#0f1630); }
-    .tcg:nth-child(2) { transform: translate(-50%,-55%); z-index: 2; background: linear-gradient(160deg,#5e3b13,#1b1020); }
-    .tcg:nth-child(3) { transform: translate(15%,-48%) rotate(14deg); background: linear-gradient(160deg,#134a5e,#0f1630); }
-    .tcg .art { position: absolute; inset: 12px 12px 70px; border-radius: 8px; border: 1px solid rgba(243,217,138,.4); background: radial-gradient(circle at 50% 40%, rgba(243,217,138,.55), transparent 55%); }
-    .tcg .bar {
-        position: absolute; left: 12px; right: 12px; bottom: 14px; height: 44px;
-        border-radius: 6px; background: rgba(0,0,0,.35); border: 1px solid rgba(243,217,138,.35);
-        display: grid; place-items: center; /* centers the card name */
-        color: #f3d98a; font-weight: 700; font-size: 13px; /* gold name, same in light and dark */
-        letter-spacing: .12em; text-transform: uppercase;
-    }
+    .tcg:nth-child(1) { transform: translate(-115%,-48%) rotate(-14deg); }
+    .tcg:nth-child(2) { transform: translate(-50%,-55%); z-index: 2; }
+    .tcg:nth-child(3) { transform: translate(15%,-48%) rotate(14deg); }
+    .tcg img { width: 100%; height: 100%; object-fit: cover; display: block; } /* card art fills the card without stretching */
 
     /* phones and small screens: stack instead of side by side */
     @media (max-width: 900px) {
         .hero-grid { grid-template-columns: 1fr; }
         .fan { height: 320px; }
     }
+
+    /* section titles with the gold diamond divider */
+    .section-title { text-align: center; margin: 70px 0 34px; }
+    .section-title h2 { font-size: clamp(26px, 4vw, 38px); margin: 0; letter-spacing: .06em; text-transform: uppercase; }
+    .section-title p { color: var(--muted); margin: 14px 0 0; }
+    .divider { height: 2px; width: 140px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; }
+    .divider::after {
+        content: ""; position: absolute; left: 50%; top: 50%;
+        width: 9px; height: 9px; background: var(--gold);
+        transform: translate(-50%,-50%) rotate(45deg);
+    }
+
+    /* the four feature boxes */
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 40px; }
+    .feature { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .feature .ico {
+        width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center;
+        background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold2); margin-bottom: 14px;
+    }
+    .feature h3 { font-size: 16px; margin: 0 0 8px; letter-spacing: .06em; text-transform: uppercase; }
+    .feature p { color: var(--muted); margin: 0; font-size: 14px; }
+
+    /* footer */
+    footer { border-top: 1px solid var(--line); background: var(--bg2); padding: 34px 0; margin-top: 60px; }
+    .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+    .foot a { color: var(--gold2); }
+
+    /* smaller screens */
+    @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -166,13 +190,53 @@
                 </div>
                 <!-- right side: three fanned cards - bilbi jouffa flexuh (middle one sits on top) -->
                 <div class="fan" aria-hidden="true">
-                    <div class="tcg"><div class="art"></div><div class="bar">Bilbi</div></div>
-                    <div class="tcg"><div class="art"></div><div class="bar">Jouffa</div></div>
-                    <div class="tcg"><div class="art"></div><div class="bar">Flexuh</div></div>
+                    <div class="tcg"><img src="cards/uncommon/10.webp" alt="Bilbi"></div>
+                    <div class="tcg"><img src="cards/rare/03.webp" alt="Jouffa"></div>
+                    <div class="tcg"><img src="cards/rare/13.webp" alt="Flexuh"></div>
                 </div>
             </div>
         </section>
+
+        <!-- what is gatekept -->
+        <div class="wrap">
+            <div class="section-title">
+                <h2>What is GateKept?</h2>
+                <div class="divider"></div>
+                <p>A collection tracker for the cards, with profiles for every collector.</p>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+                    <h3>Every card</h3>
+                    <p>The full list in one scroll. Sort by number, rarity, name or how many people own it.</p>
+                </div>
+                <div class="feature">
+                    <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+                    <h3>Your progress</h3>
+                    <p>Tap + or - to log your copies and watch your completion climb.</p>
+                </div>
+                <div class="feature">
+                    <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 21c0-3-2-5-5-5"/></svg></div>
+                    <h3>Players</h3>
+                    <p>Profiles with a picture and VRChat link. Search for anyone who's signed up.</p>
+                </div>
+                <div class="feature">
+                    <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+                    <h3>No email needed</h3>
+                    <p>Just a username and password. No email, no social logins.</p>
+                </div>
+            </div>
+        </div>
     </main>
+
+    <!-- bottom of the page -->
+    <footer>
+        <div class="wrap foot">
+            <div><b style="color:var(--text)">GATEKEPT</b><br>Track your cards and see who has which.</div>
+            <!-- nbsp and middot are codes for special characters, non-breaking space and middle dot -->
+            <div><a href="#/cards">All cards</a> &nbsp;&middot;&nbsp; <a href="#/players">Players</a></div>
+        </div>
+    </footer>
 
     <script>
         // sun and moon icons as tiny drawings
