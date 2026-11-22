@@ -89,7 +89,7 @@
         display: grid; place-items: center;
     }
     .icon-btn svg { width: 20px; height: 20px; }
-        /* outline-style button */
+    /* outline-style button */
     .btn.ghost { background: transparent; color: var(--gold2); }
 
     /* hero section */
@@ -116,7 +116,13 @@
     .tcg:nth-child(2) { transform: translate(-50%,-55%); z-index: 2; background: linear-gradient(160deg,#5e3b13,#1b1020); }
     .tcg:nth-child(3) { transform: translate(15%,-48%) rotate(14deg); background: linear-gradient(160deg,#134a5e,#0f1630); }
     .tcg .art { position: absolute; inset: 12px 12px 70px; border-radius: 8px; border: 1px solid rgba(243,217,138,.4); background: radial-gradient(circle at 50% 40%, rgba(243,217,138,.55), transparent 55%); }
-    .tcg .bar { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 44px; border-radius: 6px; background: rgba(0,0,0,.35); border: 1px solid rgba(243,217,138,.35); }
+    .tcg .bar {
+        position: absolute; left: 12px; right: 12px; bottom: 14px; height: 44px;
+        border-radius: 6px; background: rgba(0,0,0,.35); border: 1px solid rgba(243,217,138,.35);
+        display: grid; place-items: center; /* centers the card name */
+        color: #f3d98a; font-weight: 700; font-size: 13px; /* gold name, same in light and dark */
+        letter-spacing: .12em; text-transform: uppercase;
+    }
 
     /* phones and small screens: stack instead of side by side */
     @media (max-width: 900px) {
@@ -145,24 +151,24 @@
     </header>
 
     <!-- main page area -->
-<main>
-    <section class="hero">
-        <div class="wrap hero-grid">
-            <!-- left side: text and buttons -->
-             <div>
-                <div class="eyebrow">The Collection</div>
-                <h1>Track every card <span>you own</span></h1>
-                <p>See the whole card list, mark what you've pulled, and find out who has the cards you're missing. Just a username and password to join.</p>
-                <div class="cta">
+    <main>
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <!-- left side: text and buttons -->
+                <div>
+                    <div class="eyebrow">The GateKept Collection</div>
+                    <h1>Track every card <span>you own</span></h1>
+                    <p>See the whole card list, mark what you've pulled, and find out who has the cards you're missing. Just a username and password to join. No e-mail.</p>
+                    <div class="cta">
                         <button class="btn">Create account</button>
                         <a class="btn ghost" href="#/cards">Browse cards</a>
                     </div>
                 </div>
-                <!-- right side: three fanned cards - jouffa flexuh bilbi -->
+                <!-- right side: three fanned cards - bilbi jouffa flexuh (middle one sits on top) -->
                 <div class="fan" aria-hidden="true">
-                    <div class="tcg"><div class="art"></div><div class="bar"></div></div>
-                    <div class="tcg"><div class="art"></div><div class="bar"></div></div>
-                    <div class="tcg"><div class="art"></div><div class="bar"></div></div>
+                    <div class="tcg"><div class="art"></div><div class="bar">Bilbi</div></div>
+                    <div class="tcg"><div class="art"></div><div class="bar">Jouffa</div></div>
+                    <div class="tcg"><div class="art"></div><div class="bar">Flexuh</div></div>
                 </div>
             </div>
         </section>
