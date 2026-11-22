@@ -89,6 +89,40 @@
         display: grid; place-items: center;
     }
     .icon-btn svg { width: 20px; height: 20px; }
+        /* outline-style button */
+    .btn.ghost { background: transparent; color: var(--gold2); }
+
+    /* hero section */
+    .hero {
+        position: relative; overflow: hidden; padding: 90px 0 70px;
+        background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 70%), var(--bg);
+        border-bottom: 1px solid var(--line);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+    .eyebrow { color: var(--gold2); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: 13px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; margin: 14px 0 18px; color: var(--text); }
+    .hero h1 span { color: var(--gold2); }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 520px; }
+    .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+
+    /* the three fanned cards */
+    .fan { position: relative; height: 380px; }
+    .tcg {
+        position: absolute; left: 50%; top: 50%; width: 210px; height: 294px;
+        border-radius: 14px; border: 2px solid var(--gold);
+        box-shadow: 0 10px 30px rgba(0,0,0,.45); overflow: hidden;
+    }
+    .tcg:nth-child(1) { transform: translate(-115%,-48%) rotate(-14deg); background: linear-gradient(160deg,#3b1d5e,#0f1630); }
+    .tcg:nth-child(2) { transform: translate(-50%,-55%); z-index: 2; background: linear-gradient(160deg,#5e3b13,#1b1020); }
+    .tcg:nth-child(3) { transform: translate(15%,-48%) rotate(14deg); background: linear-gradient(160deg,#134a5e,#0f1630); }
+    .tcg .art { position: absolute; inset: 12px 12px 70px; border-radius: 8px; border: 1px solid rgba(243,217,138,.4); background: radial-gradient(circle at 50% 40%, rgba(243,217,138,.55), transparent 55%); }
+    .tcg .bar { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 44px; border-radius: 6px; background: rgba(0,0,0,.35); border: 1px solid rgba(243,217,138,.35); }
+
+    /* phones and small screens: stack instead of side by side */
+    @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .fan { height: 320px; }
+    }
   </style>
 </head>
 <body>
@@ -111,9 +145,27 @@
     </header>
 
     <!-- main page area -->
-    <main class="wrap">
-        <h1>GateKept</h1>
-        <p>Coming Soon, by Theevun & Friends.</p>
+<main>
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <!-- left side: text and buttons -->
+             <div>
+                <div class="eyebrow">The Collection</div>
+                <h1>Track every card <span>you own</span></h1>
+                <p>See the whole card list, mark what you've pulled, and find out who has the cards you're missing. Just a username and password to join.</p>
+                <div class="cta">
+                        <button class="btn">Create account</button>
+                        <a class="btn ghost" href="#/cards">Browse cards</a>
+                    </div>
+                </div>
+                <!-- right side: three fanned cards - jouffa flexuh bilbi -->
+                <div class="fan" aria-hidden="true">
+                    <div class="tcg"><div class="art"></div><div class="bar"></div></div>
+                    <div class="tcg"><div class="art"></div><div class="bar"></div></div>
+                    <div class="tcg"><div class="art"></div><div class="bar"></div></div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script>
