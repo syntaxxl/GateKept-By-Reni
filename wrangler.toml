@@ -10,8 +10,8 @@ ADMIN_USERS = "ADMIN_Theevun,ADMIN_Reni,ADMIN_POSSUM,ADMIN_SAI,ADMIN_Bodaways"
 [[d1_databases]]
 binding = "DB"
 database_name = "gatekept"
-database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+database_id = "12ae7d5a-2417-4e30-ba52-aec7020f40c9"
 
 [[kv_namespaces]]
 binding = "IMAGES"
-id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+id = "66796ce9078e4c9a969b9bf7b02e9d24"
