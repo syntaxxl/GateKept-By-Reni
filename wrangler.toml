@@ -1,4 +1,4 @@
-name = "gatekept"
+name = "GateKept"
 pages_build_output_dir = "./public"
 compatibility_date = "2024-11-01"
 
@@ -9,7 +9,7 @@ ADMIN_USERS = "ADMIN_Theevun,ADMIN_Reni,ADMIN_POSSUM,ADMIN_SAI,ADMIN"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "gatekept"
+database_name = "GateKept"
 database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
 
 [[kv_namespaces]]
