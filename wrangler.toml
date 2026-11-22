@@ -1,0 +1,17 @@
+name = "gatekept"
+pages_build_output_dir = "./public"
+compatibility_date = "2024-11-01"
+
+# Usernames allowed to add/edit cards, upload card art and moderate players.
+# Comma-separated, not case-sensitive. Example: "kevin, possum, theevun, or even ADMIN_Kevin , ADMIN_Theevun etc. no special characters. Let's not bug the site?"
+[vars]
+ADMIN_USERS = "ADMIN_Theevun,ADMIN_Reni,ADMIN_POSSUM,ADMIN_SAI,ADMIN"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gatekept"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+
+[[kv_namespaces]]
+binding = "IMAGES"
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
